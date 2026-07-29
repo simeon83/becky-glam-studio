@@ -89,23 +89,29 @@
 <header id="site-nav" class="glass-nav fixed top-0 left-0 right-0 z-40">
   <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-20">
     <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Becky Glam Studio home">
-      <img src="assets/img/logo.jpg" alt="Becky Glam Studio logo" class="w-11 h-11 rounded-full object-cover ring-1 ring-gold/60">
+      <img src="assets/img/logo.jpg" alt="Becky Glam Studio logo" class="w-14 h-14 rounded-full object-cover ring-1 ring-gold/60">
       <span class="font-display text-lg tracking-wide text-white hidden sm:block">Becky <span class="text-gold-soft">Glam Studio</span></span>
     </a>
-    <nav class="hidden lg:flex items-center gap-7 text-sm" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-6 text-[15px]" aria-label="Primary">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="gallery.html" class="nav-link">Gallery</a>
+        <div class="relative" id="more-dropdown">
+          <button id="more-toggle" aria-haspopup="true" aria-expanded="false" class="nav-link flex items-center gap-1.5">
+            More <i class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+          </button>
+          <div id="more-panel" role="menu" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-3 w-48 glass-card !bg-[#161213]/95 p-2 soft-shadow">
+          <a href="testimonials.html" role="menuitem" class="block px-4 py-2.5 text-sm text-white/85 hover:text-ink hover:bg-gradient-to-r hover:from-pink hover:to-gold rounded-lg transition-colors">Testimonials</a>
+          <a href="faq.html" role="menuitem" class="block px-4 py-2.5 text-sm text-white/85 hover:text-ink hover:bg-gradient-to-r hover:from-pink hover:to-gold rounded-lg transition-colors">FAQ</a>
+          <a href="blog.html" role="menuitem" class="block px-4 py-2.5 text-sm text-white/85 hover:text-ink hover:bg-gradient-to-r hover:from-pink hover:to-gold rounded-lg transition-colors">Blog</a>
+          </div>
+        </div>
         <a href="pricing.html" class="nav-link">Pricing</a>
-        <a href="booking.html" class="nav-link">Book Appointment</a>
-        <a href="testimonials.html" class="nav-link">Testimonials</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link active">Contact</a>
     </nav>
-    <div class="hidden lg:flex items-center gap-3">
-      <a href="tel:+2310777993434" class="text-sm text-ink-muted hover:text-gold-soft transition-colors"><i class="fa-solid fa-phone mr-1"></i> 0777993434</a>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="tel:+2310777993434" data-cms-tel="phone_1" class="text-sm text-white/80 hover:text-gold-soft transition-colors font-medium"><i class="fa-solid fa-phone mr-1.5"></i><span data-cms="phone_1">0777993434</span></a>
       <a href="booking.html" class="btn-primary text-sm !py-2.5 !px-5">Book Now</a>
     </div>
     <button id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg:hidden text-2xl text-gold-soft">
@@ -113,16 +119,15 @@
     </button>
   </div>
   <div id="mobile-menu" class="hidden lg:hidden flex-col bg-ink/98 px-6 pb-6 border-t border-gold/10">
-        <a href="index.html" class="nav-link block py-3 border-b border-gold/10">Home</a>
-        <a href="about.html" class="nav-link block py-3 border-b border-gold/10">About</a>
-        <a href="services.html" class="nav-link block py-3 border-b border-gold/10">Services</a>
-        <a href="gallery.html" class="nav-link block py-3 border-b border-gold/10">Gallery</a>
-        <a href="pricing.html" class="nav-link block py-3 border-b border-gold/10">Pricing</a>
-        <a href="booking.html" class="nav-link block py-3 border-b border-gold/10">Book Appointment</a>
-        <a href="testimonials.html" class="nav-link block py-3 border-b border-gold/10">Testimonials</a>
-        <a href="faq.html" class="nav-link block py-3 border-b border-gold/10">FAQ</a>
-        <a href="blog.html" class="nav-link block py-3 border-b border-gold/10">Blog</a>
-        <a href="contact.html" class="nav-link block py-3 border-b border-gold/10 active">Contact</a>
+        <a href="index.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Home</a>
+        <a href="about.html" class="nav-link block py-3.5 text-base border-b border-gold/10">About</a>
+        <a href="services.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Services</a>
+        <a href="gallery.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Gallery</a>
+        <a href="pricing.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Pricing</a>
+        <a href="testimonials.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Testimonials</a>
+        <a href="faq.html" class="nav-link block py-3.5 text-base border-b border-gold/10">FAQ</a>
+        <a href="blog.html" class="nav-link block py-3.5 text-base border-b border-gold/10">Blog</a>
+        <a href="contact.html" class="nav-link block py-3.5 text-base border-b border-gold/10 active">Contact</a>
     <a href="booking.html" class="btn-primary text-sm text-center mt-4">Book Appointment</a>
   </div>
 </header>
@@ -145,30 +150,30 @@
         <div class="w-12 h-12 rounded-xl bg-pink/10 flex items-center justify-center text-pink text-xl shrink-0"><i class="fa-solid fa-location-dot"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Studio Address</h3>
-          <p class="text-sm text-ink-muted">Monrovia, Liberia</p>
+          <p class="text-sm text-ink-muted" data-cms="address">Monrovia, Liberia</p>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="100">
         <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold text-xl shrink-0"><i class="fa-solid fa-phone"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Phone</h3>
-          <a href="tel:+2310777993434" class="block text-sm text-ink-muted hover:text-gold-soft">0777993434</a>
-          <a href="tel:+2310880072912" class="block text-sm text-ink-muted hover:text-gold-soft">0880072912</a>
+          <a href="tel:+2310777993434" data-cms-tel="phone_1" class="block text-sm text-ink-muted hover:text-gold-soft">0777993434</a>
+          <a href="tel:+2310880072912" data-cms-tel="phone_2" class="block text-sm text-ink-muted hover:text-gold-soft">0880072912</a>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="200">
         <div class="w-12 h-12 rounded-xl bg-pink/10 flex items-center justify-center text-pink text-xl shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">WhatsApp</h3>
-          <a href="https://wa.me/231777993434" class="text-sm text-ink-muted hover:text-gold-soft">Chat with us instantly</a>
+          <a href="https://wa.me/231777993434" data-cms-whatsapp="whatsapp_link" class="text-sm text-ink-muted hover:text-gold-soft">Chat with us instantly</a>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="300">
         <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold text-xl shrink-0"><i class="fa-solid fa-clock"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Business Hours</h3>
-          <p class="text-sm text-ink-muted">Mon–Sat: 9:00 AM – 7:00 PM</p>
-          <p class="text-sm text-ink-muted">Sunday: 12:00 PM – 5:00 PM</p>
+          <p class="text-sm text-ink-muted">Mon–Sat: <span data-cms="hours_weekday">9:00 AM – 7:00 PM</span></p>
+          <p class="text-sm text-ink-muted">Sunday: <span data-cms="hours_sunday">12:00 PM – 5:00 PM</span></p>
         </div>
       </div>
       <div class="flex gap-3 pt-2" data-aos="fade-up" data-aos-delay="400">
@@ -235,7 +240,7 @@
         <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
         <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
         <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-tiktok text-sm"></i></a>
-        <a href="https://wa.me/231777993434" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+        <a href="https://wa.me/231777993434" data-cms-whatsapp="whatsapp_link" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
       </div>
     </div>
     <div>
@@ -266,12 +271,12 @@
     <div>
       <h3 class="font-display text-base text-gold-soft mb-4">Contact &amp; Hours</h3>
       <ul class="space-y-2.5 text-sm text-ink-muted">
-        <li><i class="fa-solid fa-location-dot text-pink mr-2"></i>Monrovia, Liberia</li>
-        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+2310777993434" class="hover:text-gold-soft">0777993434</a></li>
-        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+2310880072912" class="hover:text-gold-soft">0880072912</a></li>
-        <li><i class="fa-brands fa-whatsapp text-pink mr-2"></i><a href="https://wa.me/231777993434" class="hover:text-gold-soft">Chat on WhatsApp</a></li>
-        <li class="pt-2 border-t border-gold/10 mt-2">Mon–Sat: 9:00 AM – 7:00 PM</li>
-        <li>Sunday: 12:00 PM – 5:00 PM</li>
+        <li><i class="fa-solid fa-location-dot text-pink mr-2"></i><span data-cms="address">Monrovia, Liberia</span></li>
+        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+2310777993434" data-cms-tel="phone_1" class="hover:text-gold-soft"><span data-cms="phone_1">0777993434</span></a></li>
+        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+2310880072912" data-cms-tel="phone_2" class="hover:text-gold-soft"><span data-cms="phone_2">0880072912</span></a></li>
+        <li><i class="fa-brands fa-whatsapp text-pink mr-2"></i><a href="https://wa.me/231777993434" data-cms-whatsapp="whatsapp_link" class="hover:text-gold-soft">Chat on WhatsApp</a></li>
+        <li class="pt-2 border-t border-gold/10 mt-2">Mon–Sat: <span data-cms="hours_weekday">9:00 AM – 7:00 PM</span></li>
+        <li>Sunday: <span data-cms="hours_sunday">12:00 PM – 5:00 PM</span></li>
       </ul>
     </div>
   </div>
@@ -297,6 +302,7 @@
     <div class="flex gap-5">
       <a href="privacy.html" class="hover:text-gold-soft">Privacy Policy</a>
       <a href="terms.html" class="hover:text-gold-soft">Terms of Service</a>
+      <a href="admin/" class="hover:text-gold-soft"><i class="fa-solid fa-lock text-[10px] mr-1"></i>Staff Login</a>
     </div>
   </div>
 </footer>
@@ -304,7 +310,34 @@
 
 <div class="particle-field fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-<a id="whatsapp-float" href="https://wa.me/231777993434" class="float-btn" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
+<!-- AI Concierge: Amara -->
+<div id="ai-tooltip">Hi! I'm Amara ✨ Ask me about services, pricing, or booking.</div>
+<button id="ai-launcher" aria-label="Chat with Amara, our AI beauty concierge">
+  <span class="pulse-ring" aria-hidden="true"></span>
+  <i class="fa-solid fa-wand-magic-sparkles"></i>
+</button>
+<div id="ai-panel" role="dialog" aria-modal="false" aria-label="Chat with Amara, beauty concierge">
+  <div id="ai-panel-header">
+    <div class="ai-avatar">A</div>
+    <div>
+      <h3>Amara</h3>
+      <p>Beauty Concierge · AI-powered</p>
+    </div>
+    <button id="ai-close" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="ai-messages">
+    <div class="ai-bubble assistant">Hi there! I'm Amara, Becky Glam Studio's virtual beauty concierge. Ask me about our services, pricing, hours, or how to book — I'm happy to help. ✨</div>
+  </div>
+  <div id="ai-quick-replies"></div>
+  <p id="ai-disclaimer">AI-powered — for time-sensitive bookings, please confirm by phone.</p>
+  <form id="ai-input-row">
+    <label for="ai-input" class="sr-only">Message Amara</label>
+    <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about services, pricing, hours…" maxlength="500">
+    <button id="ai-send" type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+</div>
+
+<a id="whatsapp-float" href="https://wa.me/231777993434" data-cms-whatsapp="whatsapp_link" class="float-btn" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 <button id="back-to-top" class="float-btn" aria-label="Back to top">
@@ -324,6 +357,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/content-loader.js"></script>
+<script src="assets/js/ai-assistant.js"></script>
 <script>
   AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 60 });
 </script>

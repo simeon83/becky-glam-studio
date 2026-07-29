@@ -4,11 +4,21 @@
 (function () {
   "use strict";
 
+  window.BGS = {
+    initAccordion: initAccordion,
+    initCarousel: initCarousel,
+    initGalleryFilter: initGalleryFilter,
+    initLightbox: initLightbox,
+    initCounters: initCounters,
+    initReveal: initReveal,
+  };
+
   document.addEventListener("DOMContentLoaded", init);
 
   function init() {
     hideLoader();
     initNav();
+    initMoreDropdown();
     initParticles();
     initReveal();
     initBackToTop();
@@ -60,6 +70,30 @@
         });
       });
     }
+  }
+
+  function initMoreDropdown() {
+    var toggle = document.getElementById("more-toggle");
+    var panel = document.getElementById("more-panel");
+    if (!toggle || !panel) return;
+    function close() {
+      panel.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    function open() {
+      panel.classList.remove("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (panel.classList.contains("hidden")) open(); else close();
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.contains(e.target) && e.target !== toggle) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
   }
 
   function initActiveNavLink() {
@@ -158,14 +192,15 @@
   function initCarousel() {
     var track = document.querySelector(".carousel-track");
     if (!track) return;
+    if (track._bgsTimer) { clearInterval(track._bgsTimer); track._bgsTimer = null; }
     var slides = track.querySelectorAll(".carousel-slide");
     var prev = document.getElementById("carousel-prev");
     var next = document.getElementById("carousel-next");
     var dotsWrap = document.getElementById("carousel-dots");
     var index = 0;
-    var timer;
 
     if (dotsWrap) {
+      dotsWrap.innerHTML = "";
       slides.forEach(function (_, i) {
         var dot = document.createElement("button");
         dot.className = "w-2.5 h-2.5 rounded-full bg-white/20 mx-1 transition-all";
@@ -186,10 +221,14 @@
       }
     }
     function goTo(i) { index = (i + slides.length) % slides.length; render(); resetTimer(); }
-    function resetTimer() { clearInterval(timer); timer = setInterval(function () { goTo(index + 1); }, 6000); }
+    function resetTimer() {
+      if (track._bgsTimer) clearInterval(track._bgsTimer);
+      track._bgsTimer = setInterval(function () { goTo(index + 1); }, 6000);
+    }
 
-    if (next) next.addEventListener("click", function () { goTo(index + 1); });
-    if (prev) prev.addEventListener("click", function () { goTo(index - 1); });
+    // Clone nav buttons to strip any listeners from a previous init pass
+    if (next) { var newNext = next.cloneNode(true); next.parentNode.replaceChild(newNext, next); newNext.addEventListener("click", function () { goTo(index + 1); }); }
+    if (prev) { var newPrev = prev.cloneNode(true); prev.parentNode.replaceChild(newPrev, prev); newPrev.addEventListener("click", function () { goTo(index - 1); }); }
     render();
     resetTimer();
   }

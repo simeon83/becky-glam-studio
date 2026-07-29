@@ -1,0 +1,74 @@
+[
+  {
+    "category": "makeup",
+    "alt": "Soft glam makeup application",
+    "image": "hero-banner.jpg",
+    "height": "h-72"
+  },
+  {
+    "category": "bridal",
+    "alt": "Bridal makeup, radiant finish",
+    "image": "hero-banner.jpg",
+    "height": "h-96"
+  },
+  {
+    "category": "hair",
+    "alt": "Styled updo hairstyle",
+    "image": "hero-banner.jpg",
+    "height": "h-64"
+  },
+  {
+    "category": "nails",
+    "alt": "Gel polish manicure detail",
+    "image": "logo.jpg",
+    "height": "h-80"
+  },
+  {
+    "category": "braiding",
+    "alt": "Neat protective braiding style",
+    "image": "hero-banner.jpg",
+    "height": "h-72"
+  },
+  {
+    "category": "pedicure",
+    "alt": "Relaxing pedicure treatment",
+    "image": "hero-banner.jpg",
+    "height": "h-60"
+  },
+  {
+    "category": "makeup",
+    "alt": "Bold editorial eye makeup",
+    "image": "hero-banner.jpg",
+    "height": "h-80"
+  },
+  {
+    "category": "bridal",
+    "alt": "Bridal party glam session",
+    "image": "hero-banner.jpg",
+    "height": "h-64"
+  },
+  {
+    "category": "nails",
+    "alt": "Custom hand-painted nail art",
+    "image": "logo.jpg",
+    "height": "h-72"
+  },
+  {
+    "category": "hair",
+    "alt": "Blowout and curl styling",
+    "image": "hero-banner.jpg",
+    "height": "h-96"
+  },
+  {
+    "category": "braiding",
+    "alt": "Long box braid style",
+    "image": "hero-banner.jpg",
+    "height": "h-72"
+  },
+  {
+    "category": "makeup",
+    "alt": "Photoshoot-ready makeup look",
+    "image": "hero-banner.jpg",
+    "height": "h-64"
+  }
+]

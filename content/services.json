@@ -1,0 +1,223 @@
+[
+  {
+    "id": "makeup",
+    "name": "Professional Makeup",
+    "icon": "fa-wand-magic-sparkles",
+    "desc": "Full-face makeup application tailored to your skin tone, features and the occasion — from soft natural glam to bold editorial looks.",
+    "benefits": [
+      "Long-wear, photo-ready finish",
+      "Skin-matched foundation blending",
+      "Personalized consultation before application"
+    ],
+    "duration": "60–90 mins",
+    "price": "Starting at $35"
+  },
+  {
+    "id": "bridal",
+    "name": "Bridal Makeup",
+    "icon": "fa-ring",
+    "desc": "Radiant, camera-durable bridal artistry designed to hold through vows, first dances and every photograph in between.",
+    "benefits": [
+      "Trial session included",
+      "Waterproof, smudge-resistant products",
+      "Touch-up kit provided on the day"
+    ],
+    "duration": "90–120 mins",
+    "price": "Starting at $120"
+  },
+  {
+    "id": "birthday-makeup",
+    "name": "Birthday Makeup",
+    "icon": "fa-cake-candles",
+    "desc": "Celebration-ready glam that photographs beautifully, matched to your outfit and the mood of your special day.",
+    "benefits": [
+      "Bold or soft-glam options",
+      "Lash application included",
+      "Quick touch-up guidance"
+    ],
+    "duration": "45–60 mins",
+    "price": "Starting at $30"
+  },
+  {
+    "id": "graduation-makeup",
+    "name": "Graduation Makeup",
+    "icon": "fa-graduation-cap",
+    "desc": "Polished, natural-leaning looks that photograph well under gown colors and outdoor ceremony lighting.",
+    "benefits": [
+      "Natural, long-wear finish",
+      "Complements gown and cap colors",
+      "Group booking discounts available"
+    ],
+    "duration": "45–60 mins",
+    "price": "Starting at $30"
+  },
+  {
+    "id": "party-makeup",
+    "name": "Party Makeup",
+    "icon": "fa-champagne-glasses",
+    "desc": "Statement looks for nights out, engagements and celebrations — glowing skin, defined eyes, and staying power.",
+    "benefits": [
+      "Customizable glam intensity",
+      "False lash options",
+      "Setting spray for all-night wear"
+    ],
+    "duration": "45–60 mins",
+    "price": "Starting at $30"
+  },
+  {
+    "id": "photoshoot-makeup",
+    "name": "Photoshoot Makeup",
+    "icon": "fa-camera-retro",
+    "desc": "Makeup engineered for the camera — controlled shine, precise contour, and tones that read true under studio lighting.",
+    "benefits": [
+      "HD-camera optimized products",
+      "Contour built for your lighting setup",
+      "On-location service available"
+    ],
+    "duration": "60–90 mins",
+    "price": "Starting at $40"
+  },
+  {
+    "id": "hair",
+    "name": "Hair Styling",
+    "icon": "fa-scissors",
+    "desc": "Blowouts, updos, curls and event styling shaped around your hair type and the look you're going for.",
+    "benefits": [
+      "Heat-protected styling",
+      "Event-ready hold",
+      "Style consultation included"
+    ],
+    "duration": "45–75 mins",
+    "price": "Starting at $25"
+  },
+  {
+    "id": "braiding",
+    "name": "Hair Braiding",
+    "icon": "fa-grip-lines",
+    "desc": "Neat, gentle braiding across a range of styles, sized and parted for comfort and lasting hold.",
+    "benefits": [
+      "Edge-friendly technique",
+      "Custom parting and sizing",
+      "Long-lasting neat finish"
+    ],
+    "duration": "2–5 hrs (style dependent)",
+    "price": "Starting at $20"
+  },
+  {
+    "id": "wig",
+    "name": "Wig Installation",
+    "icon": "fa-user-ninja",
+    "desc": "Secure, natural-looking wig installs with clean lace melting and styling to match your desired look.",
+    "benefits": [
+      "Natural hairline melt",
+      "Secure, breathable install",
+      "Styling included after fitting"
+    ],
+    "duration": "60–120 mins",
+    "price": "Starting at $35"
+  },
+  {
+    "id": "hair-treatment",
+    "name": "Hair Treatment",
+    "icon": "fa-leaf",
+    "desc": "Restorative deep-conditioning and scalp treatments that rebuild moisture and strength between styling sessions.",
+    "benefits": [
+      "Deep moisture restoration",
+      "Scalp health focus",
+      "Recommended every 4–6 weeks"
+    ],
+    "duration": "30–45 mins",
+    "price": "Starting at $18"
+  },
+  {
+    "id": "nails",
+    "name": "Nails",
+    "icon": "fa-hand-sparkles",
+    "desc": "Full nail services from shaping to polish, finished with precision and a smooth, salon-clean result.",
+    "benefits": [
+      "Sanitized tools per client",
+      "Shape and length customization",
+      "Cuticle care included"
+    ],
+    "duration": "30–60 mins",
+    "price": "Starting at $15"
+  },
+  {
+    "id": "acrylic-nails",
+    "name": "Acrylic Nails",
+    "icon": "fa-mitten",
+    "desc": "Durable acrylic extensions built to your preferred length and shape, finished smooth and even.",
+    "benefits": [
+      "Long-lasting durability",
+      "Custom length and shape",
+      "Chip-resistant finish"
+    ],
+    "duration": "60–90 mins",
+    "price": "Starting at $30"
+  },
+  {
+    "id": "gel-polish",
+    "name": "Gel Polish",
+    "icon": "fa-droplet",
+    "desc": "High-shine, chip-resistant gel color cured for a glossy finish that lasts weeks, not days.",
+    "benefits": [
+      "Weeks of chip-free wear",
+      "High-gloss salon finish",
+      "Wide color selection"
+    ],
+    "duration": "40–50 mins",
+    "price": "Starting at $20"
+  },
+  {
+    "id": "nail-art",
+    "name": "Nail Art",
+    "icon": "fa-paintbrush",
+    "desc": "Hand-painted detail work, from minimalist accents to fully custom designs for any occasion.",
+    "benefits": [
+      "Custom hand-painted designs",
+      "Add-on to any nail service",
+      "Seasonal design inspiration available"
+    ],
+    "duration": "20–45 mins (add-on)",
+    "price": "Starting at $10"
+  },
+  {
+    "id": "manicure",
+    "name": "Manicure",
+    "icon": "fa-hand",
+    "desc": "A complete hand treatment — shaping, cuticle care, exfoliation and polish for soft, well-groomed hands.",
+    "benefits": [
+      "Exfoliation and hand massage",
+      "Cuticle and nail shaping",
+      "Polish or gel finish options"
+    ],
+    "duration": "35–45 mins",
+    "price": "Starting at $18"
+  },
+  {
+    "id": "pedicure",
+    "name": "Pedicure",
+    "icon": "fa-shoe-prints",
+    "desc": "A relaxing foot treatment with soak, exfoliation, and polish, leaving feet soft, smooth and refreshed.",
+    "benefits": [
+      "Callus and cuticle care",
+      "Relaxing soak and massage",
+      "Polish or gel finish options"
+    ],
+    "duration": "45–60 mins",
+    "price": "Starting at $22"
+  },
+  {
+    "id": "consultation",
+    "name": "Beauty Consultation",
+    "icon": "fa-comments",
+    "desc": "A one-on-one session to map out the right services, routine and looks for your skin, hair and lifestyle.",
+    "benefits": [
+      "Personalized service roadmap",
+      "Skin and hair type assessment",
+      "No obligation to book same day"
+    ],
+    "duration": "20–30 mins",
+    "price": "Free with any booking"
+  }
+]

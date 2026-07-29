@@ -5,6 +5,7 @@ Generates each HTML page from shared head/nav/footer templates plus
 page-specific content defined in this file. Run with: python3 build.py
 """
 import os
+import json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = ROOT
@@ -115,16 +116,37 @@ def head(title, description, canonical, og_image="assets/img/hero-banner.jpg"):
 </head>
 """
 
+PRIMARY_NAV = [item for item in NAV_ITEMS if item[0] in
+    ("index.html", "about.html", "services.html", "gallery.html", "pricing.html", "contact.html")]
+MORE_NAV = [item for item in NAV_ITEMS if item[0] in
+    ("testimonials.html", "faq.html", "blog.html")]
+
 def nav(active):
     links = []
-    for href, label in NAV_ITEMS:
+    for href, label in PRIMARY_NAV:
         cls = "nav-link" + (" active" if href == active else "")
         links.append(f'<a href="{href}" class="{cls}">{label}</a>')
+
+    more_active = any(href == active for href, _ in MORE_NAV)
+    more_links = "\n          ".join(
+        f'<a href="{href}" role="menuitem" class="block px-4 py-2.5 text-sm text-white/85 hover:text-ink hover:bg-gradient-to-r hover:from-pink hover:to-gold rounded-lg transition-colors{" text-gold-soft" if href == active else ""}">{label}</a>'
+        for href, label in MORE_NAV
+    )
+    links.insert(4, f'''<div class="relative" id="more-dropdown">
+          <button id="more-toggle" aria-haspopup="true" aria-expanded="false" class="nav-link flex items-center gap-1.5{" active" if more_active else ""}">
+            More <i class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+          </button>
+          <div id="more-panel" role="menu" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-3 w-48 glass-card !bg-[#161213]/95 p-2 soft-shadow">
+          {more_links}
+          </div>
+        </div>''')
     desktop_links = "\n        ".join(links)
 
     mobile_links = []
     for href, label in NAV_ITEMS:
-        cls = "nav-link block py-3 border-b border-gold/10" + (" active" if href == active else "")
+        if href == "booking.html":
+            continue
+        cls = "nav-link block py-3.5 text-base border-b border-gold/10" + (" active" if href == active else "")
         mobile_links.append(f'<a href="{href}" class="{cls}">{label}</a>')
     mobile = "\n        ".join(mobile_links)
 
@@ -133,14 +155,14 @@ def nav(active):
 <header id="site-nav" class="glass-nav fixed top-0 left-0 right-0 z-40">
   <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-20">
     <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="{SITE_NAME} home">
-      <img src="assets/img/logo.jpg" alt="{SITE_NAME} logo" class="w-11 h-11 rounded-full object-cover ring-1 ring-gold/60">
+      <img src="assets/img/logo.jpg" alt="{SITE_NAME} logo" class="w-14 h-14 rounded-full object-cover ring-1 ring-gold/60">
       <span class="font-display text-lg tracking-wide text-white hidden sm:block">Becky <span class="text-gold-soft">Glam Studio</span></span>
     </a>
-    <nav class="hidden lg:flex items-center gap-7 text-sm" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-6 text-[15px]" aria-label="Primary">
         {desktop_links}
     </nav>
-    <div class="hidden lg:flex items-center gap-3">
-      <a href="tel:+231{PHONE_1}" class="text-sm text-ink-muted hover:text-gold-soft transition-colors"><i class="fa-solid fa-phone mr-1"></i> {PHONE_1}</a>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="tel:+231{PHONE_1}" data-cms-tel="phone_1" class="text-sm text-white/80 hover:text-gold-soft transition-colors font-medium"><i class="fa-solid fa-phone mr-1.5"></i><span data-cms="phone_1">{PHONE_1}</span></a>
       <a href="booking.html" class="btn-primary text-sm !py-2.5 !px-5">Book Now</a>
     </div>
     <button id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg:hidden text-2xl text-gold-soft">
@@ -182,7 +204,7 @@ def footer():
         <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
         <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
         <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-tiktok text-sm"></i></a>
-        <a href="{WHATSAPP_LINK}" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+        <a href="{WHATSAPP_LINK}" data-cms-whatsapp="whatsapp_link" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-gold/25 flex items-center justify-center hover:bg-pink hover:border-pink transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
       </div>
     </div>
     <div>
@@ -200,12 +222,12 @@ def footer():
     <div>
       <h3 class="font-display text-base text-gold-soft mb-4">Contact &amp; Hours</h3>
       <ul class="space-y-2.5 text-sm text-ink-muted">
-        <li><i class="fa-solid fa-location-dot text-pink mr-2"></i>{ADDRESS}</li>
-        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+231{PHONE_1}" class="hover:text-gold-soft">{PHONE_1}</a></li>
-        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+231{PHONE_2}" class="hover:text-gold-soft">{PHONE_2}</a></li>
-        <li><i class="fa-brands fa-whatsapp text-pink mr-2"></i><a href="{WHATSAPP_LINK}" class="hover:text-gold-soft">Chat on WhatsApp</a></li>
-        <li class="pt-2 border-t border-gold/10 mt-2">Mon–Sat: 9:00 AM – 7:00 PM</li>
-        <li>Sunday: 12:00 PM – 5:00 PM</li>
+        <li><i class="fa-solid fa-location-dot text-pink mr-2"></i><span data-cms="address">{ADDRESS}</span></li>
+        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+231{PHONE_1}" data-cms-tel="phone_1" class="hover:text-gold-soft"><span data-cms="phone_1">{PHONE_1}</span></a></li>
+        <li><i class="fa-solid fa-phone text-pink mr-2"></i><a href="tel:+231{PHONE_2}" data-cms-tel="phone_2" class="hover:text-gold-soft"><span data-cms="phone_2">{PHONE_2}</span></a></li>
+        <li><i class="fa-brands fa-whatsapp text-pink mr-2"></i><a href="{WHATSAPP_LINK}" data-cms-whatsapp="whatsapp_link" class="hover:text-gold-soft">Chat on WhatsApp</a></li>
+        <li class="pt-2 border-t border-gold/10 mt-2">Mon–Sat: <span data-cms="hours_weekday">9:00 AM – 7:00 PM</span></li>
+        <li>Sunday: <span data-cms="hours_sunday">12:00 PM – 5:00 PM</span></li>
       </ul>
     </div>
   </div>
@@ -231,6 +253,7 @@ def footer():
     <div class="flex gap-5">
       <a href="privacy.html" class="hover:text-gold-soft">Privacy Policy</a>
       <a href="terms.html" class="hover:text-gold-soft">Terms of Service</a>
+      <a href="admin/" class="hover:text-gold-soft"><i class="fa-solid fa-lock text-[10px] mr-1"></i>Staff Login</a>
     </div>
   </div>
 </footer>
@@ -240,7 +263,34 @@ def floats():
     return f"""
 <div class="particle-field fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-<a id="whatsapp-float" href="{WHATSAPP_LINK}" class="float-btn" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
+<!-- AI Concierge: Amara -->
+<div id="ai-tooltip">Hi! I'm Amara ✨ Ask me about services, pricing, or booking.</div>
+<button id="ai-launcher" aria-label="Chat with Amara, our AI beauty concierge">
+  <span class="pulse-ring" aria-hidden="true"></span>
+  <i class="fa-solid fa-wand-magic-sparkles"></i>
+</button>
+<div id="ai-panel" role="dialog" aria-modal="false" aria-label="Chat with Amara, beauty concierge">
+  <div id="ai-panel-header">
+    <div class="ai-avatar">A</div>
+    <div>
+      <h3>Amara</h3>
+      <p>Beauty Concierge · AI-powered</p>
+    </div>
+    <button id="ai-close" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="ai-messages">
+    <div class="ai-bubble assistant">Hi there! I'm Amara, {SITE_NAME}'s virtual beauty concierge. Ask me about our services, pricing, hours, or how to book — I'm happy to help. ✨</div>
+  </div>
+  <div id="ai-quick-replies"></div>
+  <p id="ai-disclaimer">AI-powered — for time-sensitive bookings, please confirm by phone.</p>
+  <form id="ai-input-row">
+    <label for="ai-input" class="sr-only">Message Amara</label>
+    <input id="ai-input" type="text" autocomplete="off" placeholder="Ask about services, pricing, hours…" maxlength="500">
+    <button id="ai-send" type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+</div>
+
+<a id="whatsapp-float" href="{WHATSAPP_LINK}" data-cms-whatsapp="whatsapp_link" class="float-btn" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 <button id="back-to-top" class="float-btn" aria-label="Back to top">
@@ -261,6 +311,8 @@ def floats():
 SCRIPTS = """
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/content-loader.js"></script>
+<script src="assets/js/ai-assistant.js"></script>
 <script>
   AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic', offset: 60 });
 </script>
@@ -304,7 +356,7 @@ INDEX_BODY = """
       <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-white">
         Beauty That <span class="grad-text italic">Inspires</span> Confidence
       </h1>
-      <p class="mt-6 text-lg text-ink-muted max-w-xl leading-relaxed">
+      <p class="mt-6 text-lg text-ink-muted max-w-xl leading-relaxed" data-cms="hero_subheadline">
         Professional Makeup, Hair Styling, Braiding, Nails, Manicure and Pedicure services in Monrovia, Liberia — crafted with precision, delivered with care.
       </p>
       <div class="mt-9 flex flex-wrap gap-4">
@@ -342,7 +394,7 @@ INDEX_BODY = """
   <div class="max-w-5xl mx-auto px-5 text-center reveal" data-aos="fade-up">
     <p class="eyebrow mb-4">Welcome</p>
     <h2 class="font-display text-3xl sm:text-4xl text-white stroke-underline">Your Beauty Is Our <span class="font-script text-pink text-5xl align-middle">Priority</span></h2>
-    <p class="mt-8 text-ink-muted text-lg leading-relaxed max-w-3xl mx-auto">
+    <p class="mt-8 text-ink-muted text-lg leading-relaxed max-w-3xl mx-auto" data-cms="welcome_text">
       At Becky Glam Studio, every appointment is treated as a personal transformation. From bridal mornings to birthday glow-ups, our artists bring skill, hygiene and heart to every chair — enhancing your natural beauty with style and care, in a space built to feel as luxurious as the results.
     </p>
   </div>
@@ -431,19 +483,19 @@ INDEX_BODY = """
   <div class="max-w-6xl mx-auto px-5">
     <div class="glass-card grid grid-cols-2 md:grid-cols-4 gap-8 p-10 md:p-14 text-center" data-aos="zoom-in">
       <div>
-        <p class="counter-num grad-text" data-target="1200" data-suffix="+">0</p>
+        <p class="counter-num grad-text" data-target="1200" data-suffix="+" data-cms-target="stat_clients">0</p>
         <p class="text-xs text-ink-muted uppercase tracking-widest mt-2">Clients Glammed</p>
       </div>
       <div>
-        <p class="counter-num grad-text" data-target="17" data-suffix="">0</p>
+        <p class="counter-num grad-text" data-target="17" data-suffix="" data-cms-target="stat_services">0</p>
         <p class="text-xs text-ink-muted uppercase tracking-widest mt-2">Services Offered</p>
       </div>
       <div>
-        <p class="counter-num grad-text" data-target="5" data-suffix=".0">0</p>
+        <p class="counter-num grad-text" data-target="5" data-suffix=".0" data-cms-target="stat_rating">0</p>
         <p class="text-xs text-ink-muted uppercase tracking-widest mt-2">Average Rating</p>
       </div>
       <div>
-        <p class="counter-num grad-text" data-target="98" data-suffix="%">0</p>
+        <p class="counter-num grad-text" data-target="98" data-suffix="%" data-cms-target="stat_satisfaction">0</p>
         <p class="text-xs text-ink-muted uppercase tracking-widest mt-2">Client Satisfaction</p>
       </div>
     </div>
@@ -591,8 +643,10 @@ ABOUT_BODY = """
     <div data-aos="fade-left">
       <p class="eyebrow mb-4">How It Began</p>
       <h2 class="font-display text-3xl sm:text-4xl text-white mb-6">A Chair, A Brush, A Calling</h2>
+      <div data-cms-block="about_story">
       <p class="text-ink-muted leading-relaxed mb-4">Becky Glam Studio began with a simple belief: every woman deserves to feel like the best version of herself, without traveling outside Liberia to find that experience. What started as a single makeup chair in Monrovia has grown into a full beauty studio offering makeup artistry, hair styling, braiding, and nail care under one roof.</p>
       <p class="text-ink-muted leading-relaxed">Every service we offer is guided by the same standard we set on day one — clean tools, honest consultations, and results our clients are proud to wear out the door.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -602,12 +656,12 @@ ABOUT_BODY = """
     <div class="glass-card p-9" data-aos="fade-up">
       <div class="w-14 h-14 rounded-2xl bg-pink/10 flex items-center justify-center text-pink text-2xl mb-5"><i class="fa-solid fa-bullseye"></i></div>
       <h3 class="font-display text-2xl text-white mb-3">Our Mission</h3>
-      <p class="text-ink-muted leading-relaxed">To enhance every client's natural beauty while providing exceptional beauty services in a clean, welcoming, luxurious, and professional environment.</p>
+      <p class="text-ink-muted leading-relaxed" data-cms="about_mission">To enhance every client's natural beauty while providing exceptional beauty services in a clean, welcoming, luxurious, and professional environment.</p>
     </div>
     <div class="glass-card p-9" data-aos="fade-up" data-aos-delay="100">
       <div class="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center text-gold text-2xl mb-5"><i class="fa-solid fa-eye"></i></div>
       <h3 class="font-display text-2xl text-white mb-3">Our Vision</h3>
-      <p class="text-ink-muted leading-relaxed">To become Liberia's most trusted beauty destination for makeup artistry, hair styling, nail care, and complete beauty solutions.</p>
+      <p class="text-ink-muted leading-relaxed" data-cms="about_vision">To become Liberia's most trusted beauty destination for makeup artistry, hair styling, nail care, and complete beauty solutions.</p>
     </div>
   </div>
 </section>
@@ -617,8 +671,10 @@ ABOUT_BODY = """
     <div data-aos="fade-right" class="order-2 lg:order-1">
       <p class="eyebrow mb-4">Meet The Founder</p>
       <h2 class="font-display text-3xl sm:text-4xl text-white mb-6">Meet Becky</h2>
+      <div data-cms-block="meet_becky">
       <p class="text-ink-muted leading-relaxed mb-4">Becky founded the studio with years of hands-on artistry and an eye for detail that clients notice the moment they sit in the chair. Her approach blends technical skill with genuine listening — she designs every look around the person wearing it, not a trend.</p>
       <p class="text-ink-muted leading-relaxed">Today Becky leads a team of specialists trained in her standards of hygiene, precision, and care, so every client — whether it's their first visit or fiftieth — receives the same studio-quality experience.</p>
+      </div>
     </div>
     <div class="order-1 lg:order-2" data-aos="fade-left">
       <img src="assets/img/logo.jpg" alt="Becky Glam Studio brand mark" class="rounded-3xl soft-shadow w-full h-[420px] object-cover bg-ink">
@@ -818,7 +874,7 @@ SERVICES_BODY = f"""
 </section>
 
 <section class="py-10">
-  <div class="max-w-7xl mx-auto px-5 md:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+  <div id="services-grid" class="max-w-7xl mx-auto px-5 md:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
     {''.join(cards)}
   </div>
 </section>
@@ -895,7 +951,7 @@ GALLERY_BODY = f"""
 
 <section class="py-10">
   <div class="max-w-7xl mx-auto px-5 md:px-8">
-    <div class="masonry columns-1 sm:columns-2 lg:columns-3" data-aos="fade-up">
+    <div id="gallery-grid" class="masonry columns-1 sm:columns-2 lg:columns-3" data-aos="fade-up">
       {''.join(masonry_items)}
     </div>
   </div>
@@ -967,7 +1023,7 @@ PRICING_BODY = f"""
 </section>
 
 <section class="py-10">
-  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-3 gap-8 pt-4">
+  <div id="pricing-grid" class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-3 gap-8 pt-4">
     {''.join(tier_cards)}
   </div>
   <p class="text-center text-xs text-ink-muted mt-10 max-w-xl mx-auto">Prices shown are starting rates for standard bookings. Final pricing for bridal parties, extensive braiding styles, or add-on nail art is confirmed during consultation.</p>
@@ -1068,19 +1124,19 @@ BOOKING_BODY = f"""
       <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="100">
         <h3 class="font-display text-xl text-white mb-4">Prefer To Book Instantly?</h3>
         <p class="text-sm text-ink-muted mb-5">Skip the form and message us directly on WhatsApp for a same-day reply.</p>
-        <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener" class="btn-primary w-full justify-center !bg-[#25D366] !shadow-none"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+        <a href="{WHATSAPP_LINK}" data-cms-whatsapp="whatsapp_link" target="_blank" rel="noopener" class="btn-primary w-full justify-center !bg-[#25D366] !shadow-none"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
       </div>
       <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="200">
         <h3 class="font-display text-xl text-white mb-4">Call The Studio</h3>
         <p class="text-sm text-ink-muted mb-4">Speak with our booking team directly.</p>
-        <a href="tel:+231{PHONE_1}" class="flex items-center gap-3 text-white mb-3 hover:text-gold-soft"><i class="fa-solid fa-phone text-pink"></i>{PHONE_1}</a>
-        <a href="tel:+231{PHONE_2}" class="flex items-center gap-3 text-white hover:text-gold-soft"><i class="fa-solid fa-phone text-pink"></i>{PHONE_2}</a>
+        <a href="tel:+231{PHONE_1}" data-cms-tel="phone_1" class="flex items-center gap-3 text-white mb-3 hover:text-gold-soft"><i class="fa-solid fa-phone text-pink"></i>{PHONE_1}</a>
+        <a href="tel:+231{PHONE_2}" data-cms-tel="phone_2" class="flex items-center gap-3 text-white hover:text-gold-soft"><i class="fa-solid fa-phone text-pink"></i>{PHONE_2}</a>
       </div>
       <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="300">
         <h3 class="font-display text-xl text-white mb-3">Studio Hours</h3>
         <div class="text-sm text-ink-muted space-y-2">
-          <div class="flex justify-between"><span>Monday – Saturday</span><span class="text-gold-soft">9:00 AM – 7:00 PM</span></div>
-          <div class="flex justify-between"><span>Sunday</span><span class="text-gold-soft">12:00 PM – 5:00 PM</span></div>
+          <div class="flex justify-between"><span>Monday – Saturday</span><span class="text-gold-soft" data-cms="hours_weekday">9:00 AM – 7:00 PM</span></div>
+          <div class="flex justify-between"><span>Sunday</span><span class="text-gold-soft" data-cms="hours_sunday">12:00 PM – 5:00 PM</span></div>
         </div>
       </div>
     </div>
@@ -1149,7 +1205,7 @@ TESTIMONIALS_BODY = f"""
 <section class="py-10 relative">
   <div class="max-w-4xl mx-auto px-5" data-aos="fade-up">
     <div class="overflow-hidden">
-      <div class="carousel-track">
+      <div id="testimonials-carousel" class="carousel-track">
         {''.join(slides)}
       </div>
     </div>
@@ -1164,7 +1220,7 @@ TESTIMONIALS_BODY = f"""
 <section class="py-16">
   <div class="max-w-7xl mx-auto px-5 md:px-8">
     <h2 class="font-display text-2xl text-white text-center mb-10" data-aos="fade-up">More Reviews From Our Clients</h2>
-    <div class="grid md:grid-cols-3 gap-6">
+    <div id="testimonials-grid" class="grid md:grid-cols-3 gap-6">
       {''.join(grid_cards)}
     </div>
   </div>
@@ -1227,7 +1283,7 @@ FAQ_BODY = f"""
 </section>
 
 <section class="py-10 pb-20">
-  <div class="max-w-3xl mx-auto px-5">
+  <div id="faq-list" class="max-w-3xl mx-auto px-5">
     {''.join(faq_items)}
   </div>
 </section>
@@ -1268,30 +1324,30 @@ CONTACT_BODY = f"""
         <div class="w-12 h-12 rounded-xl bg-pink/10 flex items-center justify-center text-pink text-xl shrink-0"><i class="fa-solid fa-location-dot"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Studio Address</h3>
-          <p class="text-sm text-ink-muted">{ADDRESS}</p>
+          <p class="text-sm text-ink-muted" data-cms="address">{ADDRESS}</p>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="100">
         <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold text-xl shrink-0"><i class="fa-solid fa-phone"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Phone</h3>
-          <a href="tel:+231{PHONE_1}" class="block text-sm text-ink-muted hover:text-gold-soft">{PHONE_1}</a>
-          <a href="tel:+231{PHONE_2}" class="block text-sm text-ink-muted hover:text-gold-soft">{PHONE_2}</a>
+          <a href="tel:+231{PHONE_1}" data-cms-tel="phone_1" class="block text-sm text-ink-muted hover:text-gold-soft">{PHONE_1}</a>
+          <a href="tel:+231{PHONE_2}" data-cms-tel="phone_2" class="block text-sm text-ink-muted hover:text-gold-soft">{PHONE_2}</a>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="200">
         <div class="w-12 h-12 rounded-xl bg-pink/10 flex items-center justify-center text-pink text-xl shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">WhatsApp</h3>
-          <a href="{WHATSAPP_LINK}" class="text-sm text-ink-muted hover:text-gold-soft">Chat with us instantly</a>
+          <a href="{WHATSAPP_LINK}" data-cms-whatsapp="whatsapp_link" class="text-sm text-ink-muted hover:text-gold-soft">Chat with us instantly</a>
         </div>
       </div>
       <div class="glass-card p-7 flex gap-4" data-aos="fade-up" data-aos-delay="300">
         <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold text-xl shrink-0"><i class="fa-solid fa-clock"></i></div>
         <div>
           <h3 class="font-display text-lg text-white mb-1">Business Hours</h3>
-          <p class="text-sm text-ink-muted">Mon–Sat: 9:00 AM – 7:00 PM</p>
-          <p class="text-sm text-ink-muted">Sunday: 12:00 PM – 5:00 PM</p>
+          <p class="text-sm text-ink-muted">Mon–Sat: <span data-cms="hours_weekday">9:00 AM – 7:00 PM</span></p>
+          <p class="text-sm text-ink-muted">Sunday: <span data-cms="hours_sunday">12:00 PM – 5:00 PM</span></p>
         </div>
       </div>
       <div class="flex gap-3 pt-2" data-aos="fade-up" data-aos-delay="400">
@@ -1499,3 +1555,50 @@ TERMS_BODY = """
 render("terms.html", "Terms of Service | Becky Glam Studio", "Terms of service for booking appointments and using the Becky Glam Studio website.", "", TERMS_BODY)
 
 print("LEGAL PAGES BUILT")
+
+# =====================================================================
+# CONTENT JSON EXPORT — powers the Decap CMS admin panel.
+# These files are the single source of truth for editable text content.
+# content-loader.js fetches them at runtime and overlays the latest
+# CMS-edited copy onto the statically-baked HTML (which stays as a
+# fast, SEO-friendly, no-JS fallback).
+# =====================================================================
+CONTENT_DIR = os.path.join(ROOT, "content")
+os.makedirs(CONTENT_DIR, exist_ok=True)
+
+def write_json(name, data):
+    path = os.path.join(CONTENT_DIR, name)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    print("wrote content/" + name)
+
+write_json("site.json", {
+    "business_name": SITE_NAME,
+    "tagline": "Enhancing Your Beauty with Style & Care",
+    "phone_1": PHONE_1,
+    "phone_2": PHONE_2,
+    "whatsapp_link": WHATSAPP_LINK,
+    "address": ADDRESS,
+    "hours_weekday": "9:00 AM – 7:00 PM",
+    "hours_sunday": "12:00 PM – 5:00 PM",
+    "hero_headline": "Beauty That Inspires Confidence",
+    "hero_subheadline": "Professional Makeup, Hair Styling, Braiding, Nails, Manicure and Pedicure Services in Monrovia, Liberia.",
+    "welcome_text": "At Becky Glam Studio, every appointment is treated as a personal transformation. From bridal mornings to birthday glow-ups, our artists bring skill, hygiene and heart to every chair — enhancing your natural beauty with style and care, in a space built to feel as luxurious as the results.",
+    "about_story": "Becky Glam Studio began with a simple belief: every woman deserves to feel like the best version of herself, without traveling outside Liberia to find that experience. What started as a single makeup chair in Monrovia has grown into a full beauty studio offering makeup artistry, hair styling, braiding, and nail care under one roof. Every service we offer is guided by the same standard we set on day one — clean tools, honest consultations, and results our clients are proud to wear out the door.",
+    "about_mission": "To enhance every client's natural beauty while providing exceptional beauty services in a clean, welcoming, luxurious, and professional environment.",
+    "about_vision": "To become Liberia's most trusted beauty destination for makeup artistry, hair styling, nail care, and complete beauty solutions.",
+    "meet_becky": "Becky founded the studio with years of hands-on artistry and an eye for detail that clients notice the moment they sit in the chair. Her approach blends technical skill with genuine listening — she designs every look around the person wearing it, not a trend. Today Becky leads a team of specialists trained in her standards of hygiene, precision, and care, so every client — whether it's their first visit or fiftieth — receives the same studio-quality experience.",
+    "stat_clients": 1200,
+    "stat_services": 17,
+    "stat_rating": "5.0",
+    "stat_satisfaction": 98,
+})
+
+write_json("services.json", SERVICES)
+write_json("pricing.json", TIERS)
+write_json("faq.json", [{"question": q, "answer": a} for q, a in FAQS])
+write_json("testimonials.json", [{"name": n, "service": s, "quote": q} for n, s, q in REVIEWS])
+write_json("gallery.json", [{"category": c, "alt": a, "image": img, "height": h} for c, a, img, h in GALLERY_ITEMS])
+write_json("values.json", [{"icon": i, "label": l, "color": c} for i, l, c in VALUES])
+
+print("CONTENT JSON EXPORTED")

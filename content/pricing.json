@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Starter",
+    "tagline": "Everyday polish",
+    "price": "$25",
+    "unit": "/ visit",
+    "featured": false,
+    "features": [
+      "1 core service of your choice",
+      "Basic consultation",
+      "Standard finish products",
+      "Approx. 45 min duration"
+    ]
+  },
+  {
+    "name": "Premium",
+    "tagline": "Most-booked package",
+    "price": "$65",
+    "unit": "/ visit",
+    "featured": true,
+    "features": [
+      "2 services bundled (e.g. makeup + hair)",
+      "Extended consultation",
+      "Premium long-wear products",
+      "Approx. 90 min duration",
+      "Priority scheduling"
+    ]
+  },
+  {
+    "name": "Luxury",
+    "tagline": "Full glam experience",
+    "price": "$140",
+    "unit": "/ visit",
+    "featured": false,
+    "features": [
+      "Full glam: makeup, hair &amp; nails",
+      "In-depth consultation + trial option",
+      "Premium products throughout",
+      "Approx. 3 hrs duration",
+      "Complimentary touch-up kit"
+    ]
+  }
+]
